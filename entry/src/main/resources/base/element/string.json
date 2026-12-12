@@ -1,0 +1,16 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "鸿蒙差旅"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "出差申请、审批与报销"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "鸿蒙差旅"
+    }
+  ]
+}

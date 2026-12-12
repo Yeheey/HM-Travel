@@ -1,0 +1,19 @@
+{
+  "color": [
+    { "name": "start_window_background", "value": "#0E1116" },
+    { "name": "page_bg", "value": "#0E1116" },
+    { "name": "card_bg", "value": "#1C1F26" },
+    { "name": "text_primary", "value": "#F2F3F5" },
+    { "name": "text_secondary", "value": "#A9AEB8" },
+    { "name": "line", "value": "#2E323A" },
+    { "name": "primary", "value": "#4C8DFF" },
+    { "name": "primary_soft", "value": "#1A2E52" },
+    { "name": "warn", "value": "#FF9A2E" },
+    { "name": "danger", "value": "#F76965" },
+    { "name": "ok", "value": "#27C346" },
+    { "name": "on_primary", "value": "#FFFFFF" },
+    { "name": "warn_soft", "value": "#3A2A14" },
+    { "name": "ok_soft", "value": "#14301C" },
+    { "name": "danger_soft", "value": "#3A1618" }
+  ]
+}
