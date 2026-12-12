@@ -51,7 +51,8 @@ export struct MessageView {
             .width('100%')
             .padding(12)
             .backgroundColor($r('app.color.card_bg'))
-            .borderRadius(12)
+            .borderRadius(16)
+            .border({ width: 1, color: $r('app.color.line') })
             .onClick(() => {
               this.open(item);
             })

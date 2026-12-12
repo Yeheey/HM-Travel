@@ -10,6 +10,7 @@ export class AppStore {
   navRevision: number = 0;
   userId: string = '';
   tab: number = 0;
+  windowWidth: number = 0;
   wide: boolean = false;
   banner: string = '';
   tripFilter: string = '全部';
@@ -48,6 +49,19 @@ export class AppStore {
     this.guards = [];
     this.seq = 1000;
     this.dailySeq = 20;
+  }
+
+  applyWindow(width: number): void {
+    if (width <= 0) {
+      return;
+    }
+    const wide = width >= 840;
+    if (this.windowWidth === width && this.wide === wide) {
+      return;
+    }
+    this.windowWidth = width;
+    this.wide = wide;
+    this.touch();
   }
 
   touch(): void {

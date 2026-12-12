@@ -110,13 +110,13 @@ export struct ExpenseDetailView {
         if (this.canCut()) {
           TextInput({ text: `${line.approved}`, placeholder: '核准金额' })
             .type(InputType.Number)
-            .height(36)
+            .height(36).borderRadius(18)
             .margin({ top: 6 })
             .onChange((value: string) => {
               this.setApproved(index, value);
             })
           TextInput({ text: line.cutReason, placeholder: '核减原因，调低时至少 5 字' })
-            .height(36)
+            .height(36).borderRadius(18)
             .margin({ top: 6 })
             .onChange((value: string) => {
               this.setCut(index, value);
@@ -138,19 +138,19 @@ export struct ExpenseDetailView {
   actions() {
     Flex({ wrap: FlexWrap.Wrap }) {
       if (this.canEdit()) {
-        Button('继续编辑').height(36).margin({ right: 8, bottom: 8 }).onClick(() => {
+        Button('继续编辑').height(36).borderRadius(18).margin({ right: 8, bottom: 8 }).onClick(() => {
           this.store.push('expenseForm', this.docId);
         })
       }
       if (this.canWithdraw()) {
-        Button('撤回').height(36).margin({ right: 8, bottom: 8 }).backgroundColor($r('app.color.danger_soft'))
+        Button('撤回').height(36).borderRadius(18).margin({ right: 8, bottom: 8 }).backgroundColor($r('app.color.danger_soft'))
           .fontColor($r('app.color.danger')).onClick(() => {
           const result = TravelEngine.withdraw(this.store, this.store.userId, 'expense', this.docId);
           this.store.tell(result.message);
         })
       }
       if (this.canUrge()) {
-        Button('催办').height(36).margin({ right: 8, bottom: 8 }).onClick(() => {
+        Button('催办').height(36).borderRadius(18).margin({ right: 8, bottom: 8 }).onClick(() => {
           const result = TravelEngine.urge(this.store, this.store.userId, 'expense', this.docId);
           this.store.tell(result.message);
         })
@@ -164,26 +164,26 @@ export struct ExpenseDetailView {
         }
         .width('100%')
         .margin({ bottom: 8 })
-        Button('审核通过').height(36).margin({ right: 8, bottom: 8 }).backgroundColor($r('app.color.primary'))
+        Button('审核通过').height(36).borderRadius(18).margin({ right: 8, bottom: 8 }).backgroundColor($r('app.color.primary'))
           .onClick(() => {
             this.pass();
           })
-        Button('驳回').height(36).margin({ right: 8, bottom: 8 }).backgroundColor($r('app.color.danger_soft'))
+        Button('驳回').height(36).borderRadius(18).margin({ right: 8, bottom: 8 }).backgroundColor($r('app.color.danger_soft'))
           .fontColor($r('app.color.danger')).onClick(() => {
           this.panel = 'reject';
         })
       }
       if (this.canManagerAct()) {
-        Button('同意').height(36).margin({ right: 8, bottom: 8 }).onClick(() => {
+        Button('同意').height(36).borderRadius(18).margin({ right: 8, bottom: 8 }).onClick(() => {
           this.manager(true);
         })
-        Button('驳回').height(36).margin({ right: 8, bottom: 8 }).backgroundColor($r('app.color.danger_soft'))
+        Button('驳回').height(36).borderRadius(18).margin({ right: 8, bottom: 8 }).backgroundColor($r('app.color.danger_soft'))
           .fontColor($r('app.color.danger')).onClick(() => {
           this.panel = 'reject';
         })
       }
       if (this.canPay()) {
-        Button('确认打款').height(36).backgroundColor($r('app.color.ok')).onClick(() => {
+        Button('确认打款').height(36).borderRadius(18).backgroundColor($r('app.color.ok')).onClick(() => {
           this.panel = 'pay';
         })
       }

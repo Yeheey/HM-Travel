@@ -4,6 +4,7 @@ import { money } from '../domain/Format';
 import { statusTone, tripStatusLabel } from '../data/Catalog';
 import { Trip } from '../model/Types';
 import { EmptyHint, StatusTag } from './Widgets';
+import { FitFrame } from './Theme';
 
 @Component
 export struct TripListView {
@@ -20,6 +21,7 @@ export struct TripListView {
   }
 
   build() {
+    FitFrame() {
     Column() {
       Text(`${this.store.revision}`)
         .width(0)
@@ -42,15 +44,21 @@ export struct TripListView {
       }
       .width('100%')
       .padding({ left: 16, right: 16, top: 8 })
-      TextInput({ text: this.keyword, placeholder: '搜索单号、城市、事由' })
-        .width('92%')
-        .height(40)
-        .margin({ top: 10 })
-        .backgroundColor($r('app.color.card_bg'))
-        .onChange((value: string) => {
-          this.keyword = value;
-          this.page = 1;
-        })
+      Row() {
+        TextInput({ text: this.keyword, placeholder: '搜索单号、城市、事由' })
+          .layoutWeight(1)
+          .height(44)
+          .fontSize(15)
+          .borderRadius(22)
+          .backgroundColor($r('app.color.card_bg'))
+          .padding({ left: 12, right: 12 })
+          .onChange((value: string) => {
+            this.keyword = value;
+            this.page = 1;
+          })
+      }
+      .width('100%')
+      .padding({ left: 16, right: 16, top: 12 })
       Scroll() {
         Row() {
           ForEach(this.filters, (item: string) => {
@@ -97,8 +105,9 @@ export struct TripListView {
         })
       }
     }
-    .width('100%')
-    .height('100%')
+      .width('100%')
+      .height('100%')
+    }
   }
 
   @Builder
@@ -153,9 +162,10 @@ export struct TripListView {
       .margin({ top: 8 })
     }
     .width('100%')
-    .padding(12)
+    .padding(14)
     .backgroundColor($r('app.color.card_bg'))
-    .borderRadius(12)
+    .borderRadius(16)
+    .border({ width: 1, color: $r('app.color.line') })
     .onClick(() => {
       if (trip.status === 'draft' || trip.status === 'rejected' || trip.status === 'withdrawn') {
         this.store.push('tripForm', trip.id);

@@ -233,6 +233,7 @@ export struct TripDetailView {
   actionButton(title: string, danger: boolean, action: () => void) {
     Button(title)
       .height(36)
+      .borderRadius(18)
       .fontSize(13)
       .margin({ right: 8, bottom: 8 })
       .backgroundColor(danger ? $r('app.color.danger_soft') : $r('app.color.primary'))

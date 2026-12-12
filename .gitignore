@@ -4,7 +4,8 @@
 /.idea
 /.hvigor
 /.cxx
-/.preview
+**/.preview
+/.appanalyzer
 **/build
 **/.test
 /.clangd

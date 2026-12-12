@@ -118,6 +118,7 @@ export struct ExpenseFormView {
           Button('提交报销')
             .width('100%')
             .height(44)
+            .borderRadius(22)
             .margin({ top: 16, bottom: 28 })
             .backgroundColor($r('app.color.primary'))
             .onClick(() => {
@@ -165,18 +166,18 @@ export struct ExpenseFormView {
       .scrollable(ScrollDirection.Horizontal)
       .height(34)
       .margin({ top: 6 })
-      TextInput({ text: line.date, placeholder: '发生日期 YYYY-MM-DD' }).height(40).onChange((value: string) => {
+      TextInput({ text: line.date, placeholder: '发生日期 YYYY-MM-DD' }).height(44).borderRadius(12).backgroundColor($r('app.color.card_bg')).padding({ left: 12, right: 12 }).onChange((value: string) => {
         this.patch(index, 'date', value);
       })
-      TextInput({ text: line.city, placeholder: '城市，如上海' }).height(40).margin({ top: 6 }).onChange((value: string) => {
+      TextInput({ text: line.city, placeholder: '城市，如上海' }).height(44).borderRadius(12).backgroundColor($r('app.color.card_bg')).padding({ left: 12, right: 12 }).margin({ top: 6 }).onChange((value: string) => {
         this.patch(index, 'city', value);
       })
-      TextInput({ text: `${line.amount}`, placeholder: '金额' }).type(InputType.Number).height(40).margin({ top: 6 })
+      TextInput({ text: `${line.amount}`, placeholder: '金额' }).type(InputType.Number).height(44).borderRadius(12).backgroundColor($r('app.color.card_bg')).padding({ left: 12, right: 12 }).margin({ top: 6 })
         .onChange((value: string) => {
           this.patch(index, 'amount', value);
         })
       if (line.kind === '住宿') {
-        TextInput({ text: `${line.nights}`, placeholder: '住宿夜数' }).type(InputType.Number).height(40).margin({ top: 6 })
+        TextInput({ text: `${line.nights}`, placeholder: '住宿夜数' }).type(InputType.Number).height(44).borderRadius(12).backgroundColor($r('app.color.card_bg')).padding({ left: 12, right: 12 }).margin({ top: 6 })
           .onChange((value: string) => {
             this.patch(index, 'nights', value);
           })
@@ -202,18 +203,18 @@ export struct ExpenseFormView {
         .height(34)
         .margin({ top: 6 })
       }
-      TextInput({ text: line.invoiceNo, placeholder: '发票号码 8-20 位' }).height(40).margin({ top: 6 })
+      TextInput({ text: line.invoiceNo, placeholder: '发票号码 8-20 位' }).height(44).borderRadius(12).backgroundColor($r('app.color.card_bg')).padding({ left: 12, right: 12 }).margin({ top: 6 })
         .onChange((value: string) => {
           this.patch(index, 'invoiceNo', value);
         })
-      TextInput({ text: line.invoiceDate, placeholder: '开票日期 YYYY-MM-DD' }).height(40).margin({ top: 6 })
+      TextInput({ text: line.invoiceDate, placeholder: '开票日期 YYYY-MM-DD' }).height(44).borderRadius(12).backgroundColor($r('app.color.card_bg')).padding({ left: 12, right: 12 }).margin({ top: 6 })
         .onChange((value: string) => {
           this.patch(index, 'invoiceDate', value);
         })
-      TextInput({ text: line.buyer, placeholder: '发票抬头' }).height(40).margin({ top: 6 }).onChange((value: string) => {
+      TextInput({ text: line.buyer, placeholder: '发票抬头' }).height(44).borderRadius(12).backgroundColor($r('app.color.card_bg')).padding({ left: 12, right: 12 }).margin({ top: 6 }).onChange((value: string) => {
         this.patch(index, 'buyer', value);
       })
-      TextInput({ text: line.overReason, placeholder: '超标原因，超标时至少 10 字' }).height(40).margin({ top: 6 })
+      TextInput({ text: line.overReason, placeholder: '超标原因，超标时至少 10 字' }).height(44).borderRadius(12).backgroundColor($r('app.color.card_bg')).padding({ left: 12, right: 12 }).margin({ top: 6 })
         .onChange((value: string) => {
           this.patch(index, 'overReason', value);
         })

@@ -6,12 +6,13 @@ export struct StatusTag {
   build() {
     Text(this.text)
       .fontSize(12)
+      .fontWeight(FontWeight.Medium)
       .fontColor(this.tone === 'warn' ? $r('app.color.warn') : this.tone === 'ok' ? $r('app.color.ok') :
         this.tone === 'info' ? $r('app.color.primary') : $r('app.color.text_secondary'))
       .backgroundColor(this.tone === 'warn' ? $r('app.color.warn_soft') : this.tone === 'ok' ? $r('app.color.ok_soft') :
         this.tone === 'info' ? $r('app.color.primary_soft') : $r('app.color.line'))
-      .borderRadius(10)
-      .padding({ left: 8, right: 8, top: 2, bottom: 2 })
+      .borderRadius(4)
+      .padding({ left: 8, right: 8, top: 3, bottom: 3 })
   }
 }
 
@@ -28,23 +29,31 @@ export struct PageHeader {
         Text('返回')
           .fontSize(16)
           .fontColor($r('app.color.primary'))
-          .width(48)
+          .width(64)
+          .height(40)
+          .textAlign(TextAlign.Start)
           .onClick(() => {
             this.onBack();
           })
+      } else {
+        Row().width(64).height(40)
       }
       Text(this.title)
         .fontSize(18)
         .fontWeight(FontWeight.Medium)
         .fontColor($r('app.color.text_primary'))
         .layoutWeight(1)
+        .textAlign(TextAlign.Center)
         .maxLines(1)
         .textOverflow({ overflow: TextOverflow.Ellipsis })
+      Row().width(64).height(40)
     }
     .width('100%')
-    .height(52)
-    .padding({ left: 16, right: 16 })
+    .height(56)
+    .padding({ left: 12, right: 12 })
     .alignItems(VerticalAlign.Center)
+    .backgroundColor($r('app.color.card_bg'))
+    .border({ width: { bottom: 0.5 }, color: $r('app.color.line') })
   }
 }
 
@@ -60,9 +69,12 @@ export struct EmptyHint {
       Text(this.text)
         .fontSize(14)
         .fontColor($r('app.color.text_secondary'))
-        .margin({ top: 48 })
+        .textAlign(TextAlign.Center)
       if (this.action.length > 0) {
         Button(this.action)
+          .height(40)
+          .fontSize(14)
+          .borderRadius(20)
           .margin({ top: 16 })
           .backgroundColor($r('app.color.primary'))
           .onClick(() => {
@@ -71,6 +83,9 @@ export struct EmptyHint {
       }
     }
     .width('100%')
+    .layoutWeight(1)
+    .justifyContent(FlexAlign.Center)
+    .padding({ left: 24, right: 24, bottom: 24 })
   }
 }
 

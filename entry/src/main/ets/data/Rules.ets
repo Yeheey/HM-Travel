@@ -13,7 +13,7 @@ export class RuleConfig {
   static readonly lockMs: number = 15 * 60 * 1000;
   static readonly maxBanks: number = 5;
   static readonly pageSize: number = 20;
-  static readonly company: string = '华迈科技有限公司';
+  static readonly company: string = 'Demo科技有限公司';
 }
 
 export class RoleCode {

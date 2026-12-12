@@ -150,7 +150,7 @@ export struct ExtraPages {
           .onChange((value: string) => {
             this.feedback = value;
           })
-        Button('提交反馈').width('100%').height(44).margin({ top: 12 }).backgroundColor($r('app.color.primary'))
+        Button('提交反馈').width('100%').height(44).borderRadius(22).margin({ top: 12 }).backgroundColor($r('app.color.primary'))
           .onClick(() => {
             const result = TravelEngine.feedback(this.store, this.store.userId, this.feedback);
             this.hint = result.message;

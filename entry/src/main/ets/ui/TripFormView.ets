@@ -155,6 +155,7 @@ export struct TripFormView {
               Button('保存草稿')
                 .layoutWeight(1)
                 .height(44)
+                .borderRadius(22)
                 .backgroundColor($r('app.color.primary_soft'))
                 .fontColor($r('app.color.primary'))
                 .onClick(() => {
@@ -163,6 +164,7 @@ export struct TripFormView {
               Button('提交')
                 .layoutWeight(1)
                 .height(44)
+                .borderRadius(22)
                 .margin({ left: 8 })
                 .backgroundColor($r('app.color.primary'))
                 .onClick(() => {

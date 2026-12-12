@@ -4,30 +4,33 @@ import { money } from '../domain/Format';
 import { hasRole, tripStatusLabel } from '../data/Catalog';
 import { RoleCode } from '../data/Rules';
 import { Trip, User } from '../model/Types';
+import { FitFrame } from './Theme';
 
 @Component
 export struct HomeView {
   @ObjectLink store: AppStore;
 
   build() {
-    Scroll() {
-      Column() {
-        Text(`${this.store.revision}`)
-          .width(0)
-          .height(0)
-        this.header()
-        this.todoRow()
-        this.quickRow()
-        this.ongoing()
-        this.recent()
+    FitFrame() {
+      Scroll() {
+        Column() {
+          Text(`${this.store.revision}`)
+            .width(0)
+            .height(0)
+          this.header()
+          this.todoRow()
+          this.quickRow()
+          this.ongoing()
+          this.recent()
+        }
+        .width('100%')
+        .padding({ bottom: 24 })
+        .alignItems(HorizontalAlign.Start)
       }
       .width('100%')
-      .padding({ bottom: 24 })
-      .alignItems(HorizontalAlign.Start)
+      .height('100%')
+      .scrollBar(BarState.Off)
     }
-    .width('100%')
-    .height('100%')
-    .scrollBar(BarState.Off)
   }
 
   @Builder
@@ -122,10 +125,11 @@ export struct HomeView {
         .margin({ top: 4 })
     }
     .layoutWeight(1)
-    .height(76)
+    .height(84)
     .margin({ right: 8 })
     .backgroundColor($r('app.color.card_bg'))
-    .borderRadius(12)
+    .borderRadius(16)
+    .border({ width: 1, color: $r('app.color.line') })
     .justifyContent(FlexAlign.Center)
     .onClick(action)
   }
@@ -135,14 +139,18 @@ export struct HomeView {
     Row() {
       Button('出差申请')
         .layoutWeight(1)
-        .height(40)
+        .height(44)
+        .fontSize(16)
+        .borderRadius(22)
         .backgroundColor($r('app.color.primary'))
         .onClick(() => {
           this.createTrip(false);
         })
       Button('补申请')
         .layoutWeight(1)
-        .height(40)
+        .height(44)
+        .fontSize(16)
+        .borderRadius(22)
         .margin({ left: 8 })
         .backgroundColor($r('app.color.primary_soft'))
         .fontColor($r('app.color.primary'))
@@ -151,7 +159,9 @@ export struct HomeView {
         })
       Button('去报销')
         .layoutWeight(1)
-        .height(40)
+        .height(44)
+        .fontSize(16)
+        .borderRadius(22)
         .margin({ left: 8 })
         .backgroundColor($r('app.color.ok'))
         .onClick(() => {
@@ -203,10 +213,11 @@ export struct HomeView {
         .margin({ top: 6 })
     }
     .width('100%')
-    .padding(12)
+    .padding(14)
     .margin({ left: 16, right: 16, bottom: 8 })
     .backgroundColor($r('app.color.card_bg'))
-    .borderRadius(12)
+    .borderRadius(16)
+    .border({ width: 1, color: $r('app.color.line') })
     .onClick(() => {
       this.store.openTrip(trip.id);
     })

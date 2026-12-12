@@ -433,7 +433,7 @@ function line(id: string, kind: string, date: string, cityName: string, seat: st
   item.cutReason = cutReason;
   item.invoiceNo = invoiceNo;
   item.invoiceDate = invoiceDate;
-  item.buyer = '华迈科技有限公司';
+  item.buyer = 'Demo科技有限公司';
   item.seller = '示例商户';
   item.fileName = '演示影像.jpg';
   return item;

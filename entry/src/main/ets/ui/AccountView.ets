@@ -54,7 +54,8 @@ export struct AccountView {
             .padding(12)
             .margin({ top: 8 })
             .backgroundColor($r('app.color.card_bg'))
-            .borderRadius(12)
+            .borderRadius(16)
+            .border({ width: 1, color: $r('app.color.line') })
           }, (item: BankAccount) => item.id)
           Text('新增账户').fontSize(16).fontWeight(FontWeight.Medium).margin({ top: 16 }).width('100%')
           Scroll() {
@@ -83,7 +84,7 @@ export struct AccountView {
             .onChange((value: string) => {
               this.cardNo = value;
             })
-          Button('保存').width('100%').height(44).margin({ top: 12 }).backgroundColor($r('app.color.primary'))
+          Button('保存').width('100%').height(44).borderRadius(22).margin({ top: 12 }).backgroundColor($r('app.color.primary'))
             .onClick(() => {
               const result = TravelEngine.addBank(this.store, this.store.userId, this.bankName, this.branch, this.cardNo);
               this.apply(result.message);

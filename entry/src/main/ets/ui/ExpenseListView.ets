@@ -6,6 +6,7 @@ import { TravelEngine } from '../domain/Engine';
 import { AppStore } from '../domain/Store';
 import { Trip } from '../model/Types';
 import { EmptyHint, StatusTag } from './Widgets';
+import { FitFrame } from './Theme';
 
 @Component
 export struct ExpenseListView {
@@ -20,6 +21,7 @@ export struct ExpenseListView {
   }
 
   build() {
+    FitFrame() {
     Column() {
       Text(`${this.store.revision}`).width(0).height(0)
       Text('报销')
@@ -67,8 +69,9 @@ export struct ExpenseListView {
         .padding({ left: 16, right: 16 })
       }
     }
-    .width('100%')
-    .height('100%')
+      .width('100%')
+      .height('100%')
+    }
   }
 
   @Builder
@@ -94,9 +97,10 @@ export struct ExpenseListView {
         .margin({ top: 6 })
     }
     .width('100%')
-    .padding(12)
+    .padding(14)
     .backgroundColor($r('app.color.card_bg'))
-    .borderRadius(12)
+    .borderRadius(16)
+    .border({ width: 1, color: $r('app.color.line') })
     .onClick(() => {
       if (item.applicantId === this.store.userId &&
         (item.status === 'draft' || item.status === 'rejected' || item.status === 'withdrawn')) {

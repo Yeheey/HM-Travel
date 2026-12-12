@@ -97,6 +97,7 @@ export struct ChangeView {
             Button('提交变更')
               .width('100%')
               .height(44)
+              .borderRadius(22)
               .margin({ top: 16, bottom: 24 })
               .backgroundColor($r('app.color.primary'))
               .onClick(() => {

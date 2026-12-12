@@ -3,12 +3,14 @@ import { TravelEngine } from '../domain/Engine';
 import { money } from '../domain/Format';
 import { AppStore } from '../domain/Store';
 import { Trip } from '../model/Types';
+import { FitFrame } from './Theme';
 
 @Component
 export struct ProfileView {
   @ObjectLink store: AppStore;
 
   build() {
+    FitFrame() {
     Scroll() {
       Column() {
         Text(`${this.store.revision}`).width(0).height(0)
@@ -69,8 +71,11 @@ export struct ProfileView {
         })
         Button('退出登录')
           .width('92%')
-          .height(44)
+          .alignSelf(ItemAlign.Center)
           .margin({ top: 20, bottom: 28 })
+          .height(44)
+          .fontSize(16)
+          .borderRadius(22)
           .backgroundColor($r('app.color.danger_soft'))
           .fontColor($r('app.color.danger'))
           .onClick(() => {
@@ -83,6 +88,7 @@ export struct ProfileView {
     .width('100%')
     .height('100%')
     .scrollBar(BarState.Off)
+    }
   }
 
   @Builder
@@ -91,6 +97,7 @@ export struct ProfileView {
       .fontSize(16)
       .fontColor($r('app.color.text_primary'))
       .width('100%')
+      .constraintSize({ minHeight: 52 })
       .padding({ left: 16, right: 16, top: 14, bottom: 14 })
       .border({ width: { bottom: 0.5 }, color: $r('app.color.line') })
       .backgroundColor($r('app.color.card_bg'))

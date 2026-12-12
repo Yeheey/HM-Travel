@@ -59,7 +59,7 @@ export function searchCities(keyword: string): CityInfo[] {
 }
 
 export function invoiceTitles(): string[] {
-  return ['华迈科技有限公司', '华迈科技（北京）有限公司'];
+  return ['Demo科技有限公司', 'Demo科技（北京）有限公司'];
 }
 
 export function bankNames(): string[] {
